@@ -59,7 +59,12 @@ final class ProfilePresenter {
 
 
     func didTapLogout() {
-
+        do {
+            try authRepository.signOut()
+            onLogout()
+        } catch {
+            view?.showErrorMessage("No se pudo cerrar la sesión. Inténtalo de nuevo.")
+        }
     }
 
 
@@ -96,6 +101,18 @@ final class ProfilePresenter {
 
     @MainActor
     private func loadAccount() async {
+        do {
+            let account = try await accountRepository.fetchAccount()
+            print("[Perfil] GET /account → \(account.accountNumber) · \(account.balance) centavos")
+            view?.showAccount(number: account.accountNumber,
+                              balance: Money.formatted(cents: account.balance))
+        } catch let error as APIError where error.code == .noAccount {
+            view?.showAccountMessage("Todavía no tienes una cuenta. Entra a Inicio para crearla.")
+        } catch {
+            let code = (error as? APIError)?.code?.rawCode ?? "sin código"
+            print("[Perfil] error de cuenta · \(code) · \(error.localizedDescription)")
+            view?.showAccountMessage(error.localizedDescription)
+        }
     }
 
 

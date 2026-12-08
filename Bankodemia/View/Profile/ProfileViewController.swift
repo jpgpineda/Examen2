@@ -74,8 +74,12 @@ extension ProfileViewController: ProfileView {
     }
 
     func showAccount(number: String, balance: String) {
+        accountNumberLabel.text = number
+        balanceLabel.text = balance
     }
 
     func showAccountMessage(_ message: String) {
+        accountNumberLabel.text = message
+        balanceLabel.text = Self.placeholder
     }
 }
