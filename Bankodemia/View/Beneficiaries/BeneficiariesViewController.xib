@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_0" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="BeneficiariesViewController" customModule="Bankodemia" customModuleProvider="target">
+            <connections>
+                <outlet property="emptyStateLabel" destination="Bnl-lb-003" id="Bnl-ou-001"/>
+                <outlet property="tableView" destination="Bnl-tv-001" id="Bnl-ou-002"/>
+                <outlet property="view" destination="Bnl-vw-001" id="Bnl-ou-003"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="Bnl-vw-001">
+            <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Beneficiarios" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bnl-lb-001">
+                    <rect key="frame" x="20" y="59" width="200" height="29"/>
+                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="24"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bnl-bt-001">
+                    <rect key="frame" x="276" y="56" width="94" height="34"/>
+                    <state key="normal" title="Agregar"/>
+                    <buttonConfiguration key="configuration" style="filled" title="Agregar"/>
+                    <connections>
+                        <action selector="addTapped:" destination="-1" eventType="touchUpInside" id="Bnl-ac-001"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Personas a las que puedes enviar dinero" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bnl-lb-002">
+                    <rect key="frame" x="20" y="94" width="350" height="18"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" red="0.40000000000000002" green="0.40000000000000002" blue="0.44000000000000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="singleLine" rowHeight="76" estimatedRowHeight="0.0" sectionHeaderHeight="0.0" sectionFooterHeight="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="Bnl-tv-001">
+                    <rect key="frame" x="0.0" y="128" width="390" height="682"/>
+                    <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="Bnl-ou-004"/>
+                        <outlet property="delegate" destination="-1" id="Bnl-ou-005"/>
+                    </connections>
+                </tableView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cargando beneficiarios…" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bnl-lb-003">
+                    <rect key="frame" x="40" y="152" width="310" height="40"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" red="0.40000000000000002" green="0.40000000000000002" blue="0.44000000000000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Bnl-sa-001"/>
+            <color key="backgroundColor" name="mainBackground"/>
+            <constraints>
+                <constraint firstItem="Bnl-lb-001" firstAttribute="top" secondItem="Bnl-sa-001" secondAttribute="top" constant="16" id="Bnl-cn-001"/>
+                <constraint firstItem="Bnl-lb-001" firstAttribute="leading" secondItem="Bnl-sa-001" secondAttribute="leading" constant="20" id="Bnl-cn-002"/>
+                <constraint firstItem="Bnl-bt-001" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Bnl-lb-001" secondAttribute="trailing" constant="12" id="Bnl-cn-003"/>
+                <constraint firstItem="Bnl-bt-001" firstAttribute="centerY" secondItem="Bnl-lb-001" secondAttribute="centerY" id="Bnl-cn-004"/>
+                <constraint firstItem="Bnl-sa-001" firstAttribute="trailing" secondItem="Bnl-bt-001" secondAttribute="trailing" constant="20" id="Bnl-cn-005"/>
+                <constraint firstItem="Bnl-lb-002" firstAttribute="top" secondItem="Bnl-lb-001" secondAttribute="bottom" constant="6" id="Bnl-cn-006"/>
+                <constraint firstItem="Bnl-lb-002" firstAttribute="leading" secondItem="Bnl-sa-001" secondAttribute="leading" constant="20" id="Bnl-cn-007"/>
+                <constraint firstItem="Bnl-sa-001" firstAttribute="trailing" secondItem="Bnl-lb-002" secondAttribute="trailing" constant="20" id="Bnl-cn-008"/>
+                <constraint firstItem="Bnl-tv-001" firstAttribute="top" secondItem="Bnl-lb-002" secondAttribute="bottom" constant="16" id="Bnl-cn-009"/>
+                <constraint firstItem="Bnl-tv-001" firstAttribute="leading" secondItem="Bnl-vw-001" secondAttribute="leading" id="Bnl-cn-010"/>
+                <constraint firstAttribute="trailing" secondItem="Bnl-tv-001" secondAttribute="trailing" id="Bnl-cn-011"/>
+                <constraint firstItem="Bnl-sa-001" firstAttribute="bottom" secondItem="Bnl-tv-001" secondAttribute="bottom" id="Bnl-cn-012"/>
+                <constraint firstItem="Bnl-lb-003" firstAttribute="top" secondItem="Bnl-tv-001" secondAttribute="top" constant="24" id="Bnl-cn-013"/>
+                <constraint firstItem="Bnl-lb-003" firstAttribute="leading" secondItem="Bnl-sa-001" secondAttribute="leading" constant="40" id="Bnl-cn-014"/>
+                <constraint firstItem="Bnl-sa-001" firstAttribute="trailing" secondItem="Bnl-lb-003" secondAttribute="trailing" constant="40" id="Bnl-cn-015"/>
+            </constraints>
+            <point key="canvasLocation" x="139" y="154"/>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="mainBackground">
+            <color red="0.99607843137254903" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

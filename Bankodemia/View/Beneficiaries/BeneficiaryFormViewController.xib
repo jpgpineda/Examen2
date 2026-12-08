@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_0" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="BeneficiaryFormViewController" customModule="Bankodemia" customModuleProvider="target">
+            <connections>
+                <outlet property="accountErrorLabel" destination="Bnf-lb-004" id="Bnf-ou-001"/>
+                <outlet property="accountNumberTextField" destination="Bnf-tf-003" id="Bnf-ou-002"/>
+                <outlet property="aliasErrorLabel" destination="Bnf-lb-005" id="Bnf-ou-003"/>
+                <outlet property="aliasTextField" destination="Bnf-tf-004" id="Bnf-ou-004"/>
+                <outlet property="lastNameErrorLabel" destination="Bnf-lb-003" id="Bnf-ou-005"/>
+                <outlet property="lastNameTextField" destination="Bnf-tf-002" id="Bnf-ou-006"/>
+                <outlet property="nameErrorLabel" destination="Bnf-lb-002" id="Bnf-ou-007"/>
+                <outlet property="nameTextField" destination="Bnf-tf-001" id="Bnf-ou-008"/>
+                <outlet property="saveButton" destination="Bnf-bt-001" id="Bnf-ou-009"/>
+                <outlet property="titleLabel" destination="Bnf-lb-001" id="Bnf-ou-010"/>
+                <outlet property="view" destination="Bnf-vw-001" id="Bnf-ou-011"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="Bnf-vw-001">
+            <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nuevo beneficiario" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-lb-001">
+                    <rect key="frame" x="20" y="59" width="350" height="29"/>
+                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="24"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-st-001">
+                    <rect key="frame" x="20" y="112" width="350" height="208"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-st-002">
+                            <rect key="frame" x="0.0" y="0.0" width="350" height="34"/>
+                            <subviews>
+                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Nombre" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-tf-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="350" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
+                                </textField>
+                                <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-lb-002">
+                                    <rect key="frame" x="0.0" y="38" width="350" height="16"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                    <color key="textColor" red="0.80000000000000004" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-st-003">
+                            <rect key="frame" x="0.0" y="50" width="350" height="34"/>
+                            <subviews>
+                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Apellido" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-tf-002">
+                                    <rect key="frame" x="0.0" y="0.0" width="350" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
+                                </textField>
+                                <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-lb-003">
+                                    <rect key="frame" x="0.0" y="38" width="350" height="16"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                    <color key="textColor" red="0.80000000000000004" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-st-004">
+                            <rect key="frame" x="0.0" y="100" width="350" height="34"/>
+                            <subviews>
+                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Número de cuenta destino" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-tf-003">
+                                    <rect key="frame" x="0.0" y="0.0" width="350" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
+                                </textField>
+                                <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-lb-004">
+                                    <rect key="frame" x="0.0" y="38" width="350" height="16"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                    <color key="textColor" red="0.80000000000000004" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-st-005">
+                            <rect key="frame" x="0.0" y="150" width="350" height="34"/>
+                            <subviews>
+                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Alias, ej. Ana del trabajo" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-tf-004">
+                                    <rect key="frame" x="0.0" y="0.0" width="350" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                </textField>
+                                <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-lb-005">
+                                    <rect key="frame" x="0.0" y="38" width="350" height="16"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                    <color key="textColor" red="0.80000000000000004" green="0.10000000000000001" blue="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                </stackView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bnf-bt-001">
+                    <rect key="frame" x="20" y="352" width="350" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="44" id="Bnf-cn-010"/>
+                    </constraints>
+                    <state key="normal" title="Guardar"/>
+                    <buttonConfiguration key="configuration" style="filled" title="Guardar"/>
+                    <connections>
+                        <action selector="saveTapped:" destination="-1" eventType="touchUpInside" id="Bnf-ac-001"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Bnf-sa-001"/>
+            <color key="backgroundColor" name="mainBackground"/>
+            <constraints>
+                <constraint firstItem="Bnf-lb-001" firstAttribute="top" secondItem="Bnf-sa-001" secondAttribute="top" constant="16" id="Bnf-cn-001"/>
+                <constraint firstItem="Bnf-lb-001" firstAttribute="leading" secondItem="Bnf-sa-001" secondAttribute="leading" constant="20" id="Bnf-cn-002"/>
+                <constraint firstItem="Bnf-sa-001" firstAttribute="trailing" secondItem="Bnf-lb-001" secondAttribute="trailing" constant="20" id="Bnf-cn-003"/>
+                <constraint firstItem="Bnf-st-001" firstAttribute="top" secondItem="Bnf-lb-001" secondAttribute="bottom" constant="24" id="Bnf-cn-004"/>
+                <constraint firstItem="Bnf-st-001" firstAttribute="leading" secondItem="Bnf-sa-001" secondAttribute="leading" constant="20" id="Bnf-cn-005"/>
+                <constraint firstItem="Bnf-sa-001" firstAttribute="trailing" secondItem="Bnf-st-001" secondAttribute="trailing" constant="20" id="Bnf-cn-006"/>
+                <constraint firstItem="Bnf-bt-001" firstAttribute="top" secondItem="Bnf-st-001" secondAttribute="bottom" constant="32" id="Bnf-cn-007"/>
+                <constraint firstItem="Bnf-bt-001" firstAttribute="leading" secondItem="Bnf-sa-001" secondAttribute="leading" constant="20" id="Bnf-cn-008"/>
+                <constraint firstItem="Bnf-sa-001" firstAttribute="trailing" secondItem="Bnf-bt-001" secondAttribute="trailing" constant="20" id="Bnf-cn-009"/>
+            </constraints>
+            <point key="canvasLocation" x="139" y="154"/>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="mainBackground">
+            <color red="0.99607843137254903" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
