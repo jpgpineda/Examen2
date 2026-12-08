@@ -43,6 +43,7 @@ final class BeneficiariesViewController: UIViewController {
 }
 
 // MARK: - BeneficiariesView
+//
 
 extension BeneficiariesViewController: BeneficiariesView {
     func manageLoader(_ isLoading: Bool) {
