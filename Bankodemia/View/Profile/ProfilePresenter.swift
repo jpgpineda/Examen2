@@ -10,6 +10,8 @@ protocol ProfileView: AnyObject {
     func showProfile(_ item: ProfileItem)
     func showStatusMessage(_ message: String?)
     func showErrorMessage(_ message: String)
+    func showAccount(number: String, balance: String)
+    func showAccountMessage(_ message: String?)
 }
 
 /// Perfil ya formateado para mostrarse en pantalla.
@@ -32,14 +34,18 @@ final class ProfilePresenter {
 
     private let authRepository: AuthRepositoryProtocol
     private let userRepository: UserRepositoryProtocol
+    private let accountRepository: AccountRepositoryProtocol
     private let onLogout: () -> Void
     private var isLoading = false
+    private var isLoadingAccount = false
 
     init(authRepository: AuthRepositoryProtocol,
          userRepository: UserRepositoryProtocol,
+         accountRepository: AccountRepositoryProtocol,
          onLogout: @escaping () -> Void) {
         self.authRepository = authRepository
         self.userRepository = userRepository
+        self.accountRepository = accountRepository
         self.onLogout = onLogout
     }
 
@@ -50,6 +56,7 @@ final class ProfilePresenter {
     /// C2: se consulta cada vez que se entra al tab, para mostrar datos frescos.
     func viewWillAppear() {
         loadProfile()
+        loadAccount()
     }
 
     /// C3: cierra la sesión en Firebase y regresa a Welcome por medio del Coordinator.
@@ -97,6 +104,34 @@ final class ProfilePresenter {
                 self.view?.showProfile(.empty)
                 self.view?.showStatusMessage("No se pudo cargar tu perfil. Inténtalo de nuevo.")
                 self.view?.showErrorMessage(error.localizedDescription)
+            }
+        }
+    }
+
+    // MARK: - C4. Cuenta (GET /account)
+
+    private func loadAccount() {
+        guard !isLoadingAccount else { return }
+        isLoadingAccount = true
+        view?.showAccount(number: "Cargando…", balance: "Cargando…")
+        view?.showAccountMessage(nil)
+
+        Task { @MainActor [weak self] in
+            guard let self = self else { return }
+            defer { self.isLoadingAccount = false }
+
+            do {
+                let account = try await self.accountRepository.fetchAccount()
+                // La API responde centavos: 5000 → "$50.00".
+                self.view?.showAccount(number: account.accountNumber,
+                                       balance: Money.formatted(cents: account.balance))
+            } catch let error as APIError where error.code == .noAccount {
+                // 404 no_account: el usuario todavía no tiene cuenta.
+                self.view?.showAccount(number: "—", balance: "—")
+                self.view?.showAccountMessage("Todavía no tienes una cuenta. Entra a Inicio para crearla.")
+            } catch {
+                self.view?.showAccount(number: "—", balance: "—")
+                self.view?.showAccountMessage("No se pudo cargar tu cuenta: \(error.localizedDescription)")
             }
         }
     }
