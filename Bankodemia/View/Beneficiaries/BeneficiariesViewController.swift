@@ -50,6 +50,10 @@ extension BeneficiariesViewController: BeneficiariesView {
     }
 
     func showErrorMessage(_ message: String) {
+        if items.isEmpty {
+            emptyStateLabel.text = "No se pudieron cargar tus beneficiarios.\nSal y vuelve a entrar para intentarlo de nuevo."
+            emptyStateLabel.isHidden = false
+        }
         showErrorAlert(message: message)
     }
 
