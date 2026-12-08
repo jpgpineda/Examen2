@@ -30,7 +30,11 @@ class PersonalInfoViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        if let datePickerField = bornDateTextField as? DatePickerTextField {
+            datePickerField.onDateSelected = { [weak self] date in
+                self?.presenter.didSelectBirthDate(date)
+            }
+        }
     }
     
     @IBAction func openImagePicker(_ sender: UIButton) {

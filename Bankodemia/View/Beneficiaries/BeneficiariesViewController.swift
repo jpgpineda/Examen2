@@ -45,21 +45,25 @@ final class BeneficiariesViewController: UIViewController {
 }
 
 // MARK: - BeneficiariesView
+//
 
 extension BeneficiariesViewController: BeneficiariesView {
     func manageLoader(_ isLoading: Bool) {
+        loadViewIfNeeded()
         isLoading ? showLoader() : hideLoader()
     }
 
     func showErrorMessage(_ message: String) {
-            if items.isEmpty {
-                emptyStateLabel.isHidden = false
-                emptyStateLabel.text = "No se pudieron cargar los beneficiarios.\nIntenta de nuevo más tarde."
-            }
-            showErrorAlert(message: message)
+        loadViewIfNeeded()
+                    if items.isEmpty {
+                        emptyStateLabel.isHidden = false
+                        emptyStateLabel.text = "No se pudieron cargar los beneficiarios.\nIntenta de nuevo más tarde."
+                    }
+                    showErrorAlert(message: message)
     }
 
     func showBeneficiaries(_ items: [BeneficiaryItem]) {
+        loadViewIfNeeded()
         self.items = items
         tableView.reloadData()
 
@@ -72,6 +76,7 @@ extension BeneficiariesViewController: BeneficiariesView {
     }
 
     func confirmDelete(_ item: BeneficiaryItem) {
+        loadViewIfNeeded()
         let alert = UIAlertController(title: "Borrar beneficiario",
                                       message: "¿Seguro que quieres borrar a \(item.alias)? Esta acción no se puede deshacer.",
                                       preferredStyle: .alert)
@@ -91,7 +96,8 @@ extension BeneficiariesViewController: UITableViewDataSource {
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        guard let cell = tableView.dequeueReusableCell(withIdentifier: BeneficiaryCell.reuseIdentifier,
+        guard items.indices.contains(indexPath.row),
+              let cell = tableView.dequeueReusableCell(withIdentifier: BeneficiaryCell.reuseIdentifier,
                                                        for: indexPath) as? BeneficiaryCell else {
             return UITableViewCell()
         }
