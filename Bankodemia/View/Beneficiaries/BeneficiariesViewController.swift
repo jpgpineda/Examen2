@@ -64,6 +64,13 @@ extension BeneficiariesViewController: BeneficiariesView {
         emptyStateLabel.isHidden = !items.isEmpty
         emptyStateLabel.text = "Todavía no tienes beneficiarios.\nToca Agregar para registrar el primero."
     }
+    
+    func showEmptyState(_ message: String){
+        guard items.isEmpty else { return }
+        emptyStateLabel.text = message
+        emptyStateLabel.isHidden = false
+        
+    }
 
     func confirmDelete(_ item: BeneficiaryItem) {
         let alert = UIAlertController(title: "Borrar beneficiario",
