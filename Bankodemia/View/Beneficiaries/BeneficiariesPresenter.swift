@@ -30,6 +30,7 @@ final class BeneficiariesPresenter {
     private let onEditBeneficiary: (Beneficiary) -> Void
 
     private var beneficiaries: [Beneficiary] = []
+    private var loadTask: Task<Void, Never>?
 
     init(repository: BeneficiaryRepositoryProtocol,
          onAddBeneficiary: @escaping () -> Void,
@@ -41,7 +42,7 @@ final class BeneficiariesPresenter {
 
     /// Se recarga al volver del formulario, por eso cuelga de viewWillAppear.
     func viewWillAppear() {
-        load()
+        loadtrmps()
     }
 
     func didTapAdd() {
@@ -67,7 +68,7 @@ final class BeneficiariesPresenter {
                 print("👥 [Beneficiarios] DELETE /beneficiaries/\(result.id) → deleted: \(result.deleted)")
 
                 self.view?.manageLoader(false)
-                self.load()
+                self.loadtrmps()
             } catch {
                 self.handle(error)
             }
@@ -76,9 +77,11 @@ final class BeneficiariesPresenter {
 
     // MARK: - Carga
 
-    private func load() {
+    private func loadtrmps() {
+        loadTask?.cancel()
         view?.manageLoader(true)
-        Task { @MainActor [weak self] in
+
+        loadTask = Task { @MainActor [weak self] in
             guard let self = self else { return }
             do {
                 let list = try await self.repository.fetchAll()
@@ -87,6 +90,8 @@ final class BeneficiariesPresenter {
                 self.beneficiaries = list
                 self.view?.showBeneficiaries(list.map(Self.item(from:)))
                 self.view?.manageLoader(false)
+            } catch is CancellationError {
+                return
             } catch {
                 self.handle(error)
             }
@@ -99,6 +104,10 @@ final class BeneficiariesPresenter {
 
         view?.manageLoader(false)
         view?.showErrorMessage(error.localizedDescription)
+    }
+
+    deinit {
+        loadTask?.cancel()
     }
 
     private static func item(from beneficiary: Beneficiary) -> BeneficiaryItem {
