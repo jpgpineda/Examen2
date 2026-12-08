@@ -5,6 +5,7 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -17,6 +18,7 @@
                 <outlet property="nameLabel" destination="Prf-vl-001" id="Prf-ou-001"/>
                 <outlet property="phoneLabel" destination="Prf-vl-005" id="Prf-ou-005"/>
                 <outlet property="userNameLabel" destination="Prf-vl-003" id="Prf-ou-003"/>
+                <outlet property="statusLabel" destination="Prf-ss-001" id="Prf-ou-008"/>
                 <outlet property="view" destination="Prf-vw-001" id="Prf-ou-100"/>
             </connections>
         </placeholder>
@@ -35,6 +37,12 @@
                                     <rect key="frame" x="0.0" y="0.0" width="362" height="28.666666666666668"/>
                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                                     <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mensaje de estado" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Prf-ss-001" userLabel="Status Label">
+                                    <rect key="frame" x="0.0" y="48" width="362" height="18"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <color key="textColor" systemColor="systemRedColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Prf-st-002" userLabel="Fields Stack">
@@ -161,6 +169,19 @@
                                         </stackView>
                                     </subviews>
                                 </stackView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Prf-lo-001" userLabel="Logout Button">
+                                    <rect key="frame" x="0.0" y="430" width="362" height="50"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="50" id="Prf-cn-020"/>
+                                    </constraints>
+                                    <state key="normal" title="Cerrar sesión"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Cerrar sesión">
+                                        <color key="baseBackgroundColor" systemColor="systemRedColor"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="logoutTapped:" destination="-1" eventType="touchUpInside" id="Prf-ac-001"/>
+                                    </connections>
+                                </button>
                             </subviews>
                         </stackView>
                     </subviews>
@@ -190,5 +211,8 @@
         <namedColor name="mainBackground">
             <color red="0.99607843137254903" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>
