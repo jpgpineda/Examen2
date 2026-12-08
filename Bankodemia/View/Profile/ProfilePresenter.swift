@@ -2,116 +2,68 @@
 //  ProfilePresenter.swift
 //  Bankodemia
 //
+//  Created by Facultad de Contaduría y Administración on 08/12/26.
+//
 
 import Foundation
 
-protocol ProfileView: AnyObject {
-    func manageLoader(_ isLoading: Bool)
-    func showErrorMessage(_ message: String)
-    func showProfile(_ profile: ProfileItem)
-    func showProfileUnavailable(_ message: String)
-    func showAccount(number: String, balance: String)
-    func showAccountUnavailable(_ message: String)
-}
-
-struct ProfileItem: Equatable {
-    let name: String
-    let lastName: String
-    let userName: String
-    let email: String
-    let phone: String
-    let bornDate: String
-    let genre: String
-}
-
 final class ProfilePresenter {
-    weak var view: ProfileView?
-
-    private let authRepository: AuthRepositoryProtocol
+    private weak var view: ProfileViewProtocol?
     private let userRepository: UserRepositoryProtocol
-    private let accountRepository: AccountRepositoryProtocol
+    private let authRepository: AuthRepositoryProtocol
     private let onLogout: () -> Void
 
-    private static let dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "es_MX")
-        formatter.dateStyle = .long
-        formatter.timeStyle = .none
-        return formatter
-    }()
-
-    init(authRepository: AuthRepositoryProtocol,
-         userRepository: UserRepositoryProtocol,
-         accountRepository: AccountRepositoryProtocol,
-         onLogout: @escaping () -> Void) {
-        self.authRepository = authRepository
+    init(
+        view: ProfileViewProtocol,
+        userRepository: UserRepositoryProtocol,
+        authRepository: AuthRepositoryProtocol,
+        onLogout: @escaping () -> Void
+    ) {
+        self.view = view
         self.userRepository = userRepository
-        self.accountRepository = accountRepository
+        self.authRepository = authRepository
         self.onLogout = onLogout
     }
 
-    func viewWillAppear() {
-        load()
+    func viewDidLoad() {
+        loadProfile()
     }
 
+    func didTapRetry() {
+        loadProfile()
+    }
 
     func didTapLogout() {
         do {
             try authRepository.signOut()
             onLogout()
         } catch {
-            view?.showErrorMessage(error.localizedDescription)
+            view?.showError(message: error.localizedDescription)
         }
     }
 
-
-    private func load() {
-        guard let userId = authRepository.currentUser?.id else {
-            view?.showErrorMessage("No hay una sesión activa.")
+    private func loadProfile() {
+        guard let userId = authRepository.currentUser?.id, !userId.isEmpty else {
+            view?.setLoading(false)
+            view?.showError(message: "No se encontró una sesión activa.")
             return
         }
 
-        view?.manageLoader(true)
+        view?.setLoading(true)
+
         Task { @MainActor [weak self] in
-            guard let self = self else { return }
-            await self.loadProfile(userId: userId)
-            await self.loadAccount()
-            self.view?.manageLoader(false)
-        }
-    }
+            guard let self else { return }
+            defer { self.view?.setLoading(false) }
 
-    private func loadProfile(userId: String) async {
-        do {
-            if let profile = try await userRepository.fetch(userId: userId) {
-                view?.showProfile(Self.item(from: profile))
-            } else {
-                view?.showProfileUnavailable("Todavía no completas tu información personal.")
+            do {
+                guard let profile = try await self.userRepository.fetch(userId: userId) else {
+                    self.view?.showEmptyProfile(message: "Aún no has completado tu información personal.")
+                    return
+                }
+                self.view?.showProfile(profile)
+            } catch {
+                self.view?.showError(message: error.localizedDescription)
             }
-        } catch {
-            view?.showProfileUnavailable("No pudimos cargar tu perfil.")
-            view?.showErrorMessage(error.localizedDescription)
         }
-    }
-
-    private func loadAccount() async {
-        do {
-            let account = try await accountRepository.fetchAccount()
-            view?.showAccount(number: account.accountNumber,
-                              balance: Money.formatted(cents: account.balance))
-        } catch let error as APIError where error.code == .noAccount {
-            view?.showAccountUnavailable("Aún no tienes una cuenta. Entra a Inicio para crearla.")
-        } catch {
-            view?.showAccountUnavailable("No pudimos cargar tu cuenta.")
-        }
-    }
-
-    private static func item(from profile: UserProfile) -> ProfileItem {
-        ProfileItem(name: profile.name,
-                    lastName: profile.lastName,
-                    userName: profile.userName,
-                    email: profile.email,
-                    phone: profile.phone,
-                    bornDate: dateFormatter.string(from: profile.bornDate),
-                    genre: profile.genre == .male ? "Masculino" : "Femenino")
     }
 }

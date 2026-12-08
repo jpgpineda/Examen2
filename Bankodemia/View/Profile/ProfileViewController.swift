@@ -2,79 +2,93 @@
 //  ProfileViewController.swift
 //  Bankodemia
 //
+//  Created by Facultad de Contaduría y Administración on 08/12/26.
+//
 
 import UIKit
 
 final class ProfileViewController: UIViewController {
-    @IBOutlet weak var accountNumberLabel: UILabel!
-    @IBOutlet weak var balanceLabel: UILabel!
-    @IBOutlet weak var profileMessageLabel: UILabel!
-    @IBOutlet weak var nameLabel: UILabel!
-    @IBOutlet weak var lastNameLabel: UILabel!
-    @IBOutlet weak var userNameLabel: UILabel!
-    @IBOutlet weak var emailLabel: UILabel!
-    @IBOutlet weak var phoneLabel: UILabel!
-    @IBOutlet weak var bornDateLabel: UILabel!
-    @IBOutlet weak var genreLabel: UILabel!
+    @IBOutlet private weak var nameLabel: UILabel!
+    @IBOutlet private weak var lastNameLabel: UILabel!
+    @IBOutlet private weak var userNameLabel: UILabel!
+    @IBOutlet private weak var emailLabel: UILabel!
+    @IBOutlet private weak var phoneLabel: UILabel!
+    @IBOutlet private weak var bornDateLabel: UILabel!
+    @IBOutlet private weak var genreLabel: UILabel!
+    @IBOutlet private weak var statusLabel: UILabel!
+    @IBOutlet private weak var activityIndicator: UIActivityIndicatorView!
+    @IBOutlet private weak var logoutButton: UIButton!
 
-    private let presenter: ProfilePresenter
+    var presenter: ProfilePresenter?
 
-    init(presenter: ProfilePresenter) {
-        self.presenter = presenter
-        super.init(nibName: "ProfileViewController", bundle: nil)
+    private lazy var dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        return formatter
+    }()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "Perfil"
+        statusLabel?.isHidden = true
+        activityIndicator?.hidesWhenStopped = true
+        presenter?.viewDidLoad()
     }
 
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        presenter.viewWillAppear()
-    }
-
-    @IBAction func logoutTapped(_ sender: UIButton) {
-        presenter.didTapLogout()
-    }
-
-    private var profileLabels: [UILabel] {
-        [nameLabel, lastNameLabel, userNameLabel, emailLabel, phoneLabel, bornDateLabel, genreLabel]
+    @IBAction private func logoutButtonTapped(_ sender: UIButton) {
+        presenter?.didTapLogout()
     }
 }
 
-extension ProfileViewController: ProfileView {
-    func manageLoader(_ isLoading: Bool) {
-        isLoading ? showLoader() : hideLoader()
+extension ProfileViewController: ProfileViewProtocol {
+    func setLoading(_ isLoading: Bool) {
+        if isLoading {
+            statusLabel?.isHidden = true
+            activityIndicator?.startAnimating()
+        } else {
+            activityIndicator?.stopAnimating()
+        }
+        logoutButton?.isEnabled = !isLoading
     }
 
-    func showErrorMessage(_ message: String) {
-        showErrorAlert(message: message)
+    func showProfile(_ profile: UserProfile) {
+        statusLabel?.isHidden = true
+        nameLabel?.text = profile.name
+        lastNameLabel?.text = profile.lastName
+        userNameLabel?.text = profile.userName
+        emailLabel?.text = profile.email
+        phoneLabel?.text = profile.phone
+        bornDateLabel?.text = dateFormatter.string(from: profile.bornDate)
+        genreLabel?.text = profile.genre.rawValue
     }
 
-    func showProfile(_ profile: ProfileItem) {
-        profileMessageLabel.isHidden = true
-        nameLabel.text = profile.name
-        lastNameLabel.text = profile.lastName
-        userNameLabel.text = profile.userName
-        emailLabel.text = profile.email
-        phoneLabel.text = profile.phone
-        bornDateLabel.text = profile.bornDate
-        genreLabel.text = profile.genre
+    func showEmptyProfile(message: String) {
+        statusLabel?.text = message
+        statusLabel?.isHidden = false
     }
 
-    func showProfileUnavailable(_ message: String) {
-        profileMessageLabel.text = message
-        profileMessageLabel.isHidden = false
-        profileLabels.forEach { $0.text = "—" }
-    }
+    func showError(message: String) {
+        statusLabel?.text = message
+        statusLabel?.isHidden = false
 
-    func showAccount(number: String, balance: String) {
-        accountNumberLabel.text = number
-        balanceLabel.text = balance
-    }
-
-    func showAccountUnavailable(_ message: String) {
-        accountNumberLabel.text = message
-        balanceLabel.text = "—"
+        let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Aceptar", style: .default))
+        present(alert, animated: true)
     }
 }
+        // Do any additional setup after loading the view.
+    
+
+
+    /*
+    // MARK: - Navigation
+
+    // In a storyboard-based application, you will often want to do a little preparation before navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        // Get the new view controller using segue.destination.
+        // Pass the selected object to the new view controller.
+    }
+    */
+
+
