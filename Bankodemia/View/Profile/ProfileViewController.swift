@@ -14,6 +14,9 @@ final class ProfileViewController: UIViewController {
     @IBOutlet weak var bornDateLabel: UILabel!
     @IBOutlet weak var genreLabel: UILabel!
     @IBOutlet weak var statusLabel: UILabel!
+    @IBOutlet weak var accountNumberLabel: UILabel!
+    @IBOutlet weak var balanceLabel: UILabel!
+    @IBOutlet weak var accountStatusLabel: UILabel!
 
     private let presenter: ProfilePresenter
 
@@ -67,5 +70,15 @@ extension ProfileViewController: ProfileView {
 
     func showErrorMessage(_ message: String) {
         showErrorAlert(message: message)
+    }
+
+    func showAccount(number: String, balance: String) {
+        accountNumberLabel.text = number
+        balanceLabel.text = balance
+    }
+
+    func showAccountMessage(_ message: String?) {
+        accountStatusLabel.text = message
+        accountStatusLabel.isHidden = message == nil
     }
 }
