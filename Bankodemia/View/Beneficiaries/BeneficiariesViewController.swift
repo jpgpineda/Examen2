@@ -25,6 +25,11 @@ final class BeneficiariesViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+
+        // La tabla también se configura aquí para que la pantalla no dependa
+        // únicamente de las conexiones del XIB al entrar al tab.
+        tableView.dataSource = self
+        tableView.delegate = self
         tableView.register(BeneficiaryCell.nib,
                            forCellReuseIdentifier: BeneficiaryCell.reuseIdentifier)
     }
@@ -50,6 +55,12 @@ extension BeneficiariesViewController: BeneficiariesView {
     }
 
     func showErrorMessage(_ message: String) {
+        // El error también debe dejar un estado visible; de lo contrario,
+        // después de ocultar el loader la pantalla queda vacía.
+        self.items = []
+        tableView.reloadData()
+        emptyStateLabel.isHidden = false
+        emptyStateLabel.text = "No se pudieron cargar los beneficiarios.\n\(message)"
         showErrorAlert(message: message)
     }
 
@@ -62,7 +73,9 @@ extension BeneficiariesViewController: BeneficiariesView {
         #endif
 
         emptyStateLabel.isHidden = !items.isEmpty
-        emptyStateLabel.text = "Todavía no tienes beneficiarios.\nToca Agregar para registrar el primero."
+        emptyStateLabel.text = items.isEmpty
+            ? "Todavía no tienes beneficiarios.\nToca Agregar para registrar el primero."
+            : nil
     }
 
     func confirmDelete(_ item: BeneficiaryItem) {
