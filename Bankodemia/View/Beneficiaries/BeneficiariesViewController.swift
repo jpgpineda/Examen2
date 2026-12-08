@@ -29,6 +29,7 @@ final class BeneficiariesViewController: UIViewController {
         // La tabla también se configura aquí para que la pantalla no dependa
         // únicamente de las conexiones del XIB al entrar al tab.
         tableView.dataSource = self
+        tableView.delegate = self
         tableView.register(BeneficiaryCell.nib,
                            forCellReuseIdentifier: BeneficiaryCell.reuseIdentifier)
     }
