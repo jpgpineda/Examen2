@@ -12,6 +12,7 @@ protocol BeneficiariesView: AnyObject {
     func showErrorMessage(_ message: String)
     func showBeneficiaries(_ items: [BeneficiaryItem])
     func confirmDelete(_ item: BeneficiaryItem)
+    func showEmptyState(_ message: String)
 }
 
 /// Beneficiario ya formateado para la celda.
@@ -89,6 +90,7 @@ final class BeneficiariesPresenter {
                 self.view?.manageLoader(false)
             } catch {
                 self.handle(error)
+                self.view?.showEmptyState("No se pudieron cargar tus beneficiarios.\n\(error.localizedDescription)")
             }
         }
     }
