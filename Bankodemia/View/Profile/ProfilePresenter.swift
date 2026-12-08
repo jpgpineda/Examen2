@@ -59,7 +59,12 @@ final class ProfilePresenter {
 
 
     func didTapLogout() {
-
+        do {
+            try authRepository.signOut()
+            onLogout()
+        } catch {
+            view?.showErrorMessage("No se pudo cerrar la sesión. Inténtalo de nuevo.")
+        }
     }
 
 
@@ -96,6 +101,7 @@ final class ProfilePresenter {
 
     @MainActor
     private func loadAccount() async {
+        
     }
 
 
