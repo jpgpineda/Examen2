@@ -189,6 +189,12 @@ final class AppDIContainer: ViewControllerFactory {
     }
 
     func makeProfileViewController(onLogout: @escaping () -> Void) -> UIViewController {
-        return UIViewController()
+        let presenter = ProfilePresenter(authRepository: authRepository,
+                                         userRepository: userRepository,
+                                         accountRepository: accountRepository,
+                                         onLogout: onLogout)
+        let viewController = ProfileViewController(presenter: presenter)
+        presenter.view = viewController
+        return viewController
     }
 }
