@@ -52,7 +52,11 @@ extension BeneficiariesViewController: BeneficiariesView {
     }
 
     func showErrorMessage(_ message: String) {
-        showErrorAlert(message: message)
+            if items.isEmpty {
+                emptyStateLabel.isHidden = false
+                emptyStateLabel.text = "No se pudieron cargar los beneficiarios.\nIntenta de nuevo más tarde."
+            }
+            showErrorAlert(message: message)
     }
 
     func showBeneficiaries(_ items: [BeneficiaryItem]) {
