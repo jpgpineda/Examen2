@@ -24,9 +24,11 @@ final class BeneficiariesViewController: UIViewController {
     }
 
     override func viewDidLoad() {
-        super.viewDidLoad()
-        tableView.register(BeneficiaryCell.nib,
-                           forCellReuseIdentifier: BeneficiaryCell.reuseIdentifier)
+            super.viewDidLoad()
+            tableView.dataSource = self
+            tableView.delegate = self
+            tableView.register(BeneficiaryCell.nib,
+                               forCellReuseIdentifier: BeneficiaryCell.reuseIdentifier)
     }
 
     override func viewWillAppear(_ animated: Bool) {
