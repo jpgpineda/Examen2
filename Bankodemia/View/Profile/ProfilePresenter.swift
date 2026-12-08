@@ -2,6 +2,7 @@ import Foundation
 
 protocol ProfileView: AnyObject {
     func manageLoader(_ isLoading: Bool)
+    func showErrorMessage(_ message: String)
     func showProfile(_ item: ProfileItem?)
     func showProfileStatus(_ message: String?)
 }
@@ -21,14 +22,19 @@ final class ProfilePresenter {
 
     private let authRepository: AuthRepositoryProtocol
     private let userRepository: UserRepositoryProtocol
+    private let onLogout: () -> Void
     private var isLoading = false
 
     init(authRepository: AuthRepositoryProtocol,
-         userRepository: UserRepositoryProtocol) {
+         userRepository: UserRepositoryProtocol,
+         onLogout: @escaping () -> Void) {
         self.authRepository = authRepository
         self.userRepository = userRepository
+        self.onLogout = onLogout
     }
 
+    // C2: igual que Home, se inicia cuando aparece la pantalla.
+    // Este método se invoca desde el hilo principal (UIKit).
     func viewWillAppear() {
         guard !isLoading else { return }
         isLoading = true
@@ -48,7 +54,7 @@ final class ProfilePresenter {
                 return
             }
 
-            //Firestore.
+            // C2: Firestore.
             do {
                 if let profile = try await self.userRepository.fetch(userId: user.id) {
                     self.view?.showProfile(Self.item(from: profile))
@@ -58,6 +64,17 @@ final class ProfilePresenter {
             } catch {
                 self.view?.showProfileStatus("No se pudo cargar el perfil: \(error.localizedDescription)")
             }
+        }
+    }
+
+    // C3: el Coordinator es responsable de la navegación.
+    func didTapLogout() {
+        guard !isLoading else { return }
+        do {
+            try authRepository.signOut()
+            onLogout()
+        } catch {
+            view?.showErrorMessage(error.localizedDescription)
         }
     }
 
