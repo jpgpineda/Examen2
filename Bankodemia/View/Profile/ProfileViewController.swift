@@ -13,6 +13,7 @@ final class ProfileViewController: UIViewController {
     @IBOutlet weak var phoneLabel: UILabel!
     @IBOutlet weak var bornDateLabel: UILabel!
     @IBOutlet weak var genreLabel: UILabel!
+    @IBOutlet weak var statusLabel: UILabel!
 
     private let presenter: ProfilePresenter
 
@@ -34,12 +35,21 @@ final class ProfileViewController: UIViewController {
         super.viewWillAppear(animated)
         // El título vive en el XIB, igual que en Home y Beneficiarios.
         navigationController?.setNavigationBarHidden(true, animated: animated)
+        presenter.viewWillAppear()
+    }
+
+    @IBAction func logoutTapped(_ sender: UIButton) {
+        presenter.didTapLogout()
     }
 }
 
 // MARK: - ProfileView
 
 extension ProfileViewController: ProfileView {
+    func manageLoader(_ isLoading: Bool) {
+        isLoading ? showLoader() : hideLoader()
+    }
+
     func showProfile(_ item: ProfileItem) {
         nameLabel.text = item.name
         lastNameLabel.text = item.lastName
@@ -48,5 +58,14 @@ extension ProfileViewController: ProfileView {
         phoneLabel.text = item.phone
         bornDateLabel.text = item.bornDate
         genreLabel.text = item.genre
+    }
+
+    func showStatusMessage(_ message: String?) {
+        statusLabel.text = message
+        statusLabel.isHidden = message == nil
+    }
+
+    func showErrorMessage(_ message: String) {
+        showErrorAlert(message: message)
     }
 }
